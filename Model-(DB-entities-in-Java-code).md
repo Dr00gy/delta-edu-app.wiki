@@ -1,1 +1,1 @@
-N/A
+In model folder, we have the Java entities, which correspond to tables in the postgres database and define relationships.
