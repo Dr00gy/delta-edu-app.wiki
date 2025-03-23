@@ -1,1 +1,1 @@
-N/A
+To work with DB and reduce boilerplate code.
