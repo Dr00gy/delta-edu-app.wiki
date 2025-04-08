@@ -355,9 +355,9 @@ Also note the use of Autowired annotation in the DashboardController for injecti
 ## Table row color change based on data status
 Thymeleaf can access the data via the "." conventions path like this:
 ```
-                <tr th:each="submission : ${submissions}" th:data-status="${submission.submittedAt.isBefore(submission.assignment.deadline) ? 'excellent' : 'poor'}">
-                    <td th:text="${submission.assignment.name}">Assignment Name</td> 
-                    <td th:text="${submission.assignment.subject.name}">Subject Name</td>
-                    <td th:text="${#temporals.format(submission.submittedAt, 'dd.MM.yyyy')}">Submission Date</td>
-                </tr>
+<tr th:each="submission : ${submissions}" th:data-status="${submission.submittedAt.isBefore(submission.assignment.deadline) ? 'excellent' : 'poor'}">
+  <td th:text="${submission.assignment.name}">Assignment Name</td> 
+  <td th:text="${submission.assignment.subject.name}">Subject Name</td>
+  <td th:text="${#temporals.format(submission.submittedAt, 'dd.MM.yyyy')}">Submission Date</td>
+</tr>
 ```
