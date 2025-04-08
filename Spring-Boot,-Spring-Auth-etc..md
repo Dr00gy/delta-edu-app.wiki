@@ -42,19 +42,26 @@ Spring paths and @Value returns from YAML:
 `implementation("org.springframework.boot:spring-boot-starter-security")`
 Extending WebSecurityConfigurerAdapter
 ```
-    @Override
-    protected void configure(HttpSecurity http) throws Exception {
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-            .authorizeRequests()
-                .antMatchers("/login").permitAll() // Allow open access to certain pages
-                .anyRequest().authenticated() // All other pages require authentication
-            .and()
-            .formLogin()
+            .authorizeHttpRequests(auth -> auth
+                .requestMatchers("/css/stylesLogin.css", "/js/scriptLogin.js", "/login").permitAll()
+                .anyRequest().authenticated()
+            )
+            .formLogin(form -> form
                 .loginPage("/login")
                 .permitAll()
-            .and()
-            .logout()
-                .permitAll();
+            )
+            .logout(logout -> logout
+                .logoutRequestMatcher(new AntPathRequestMatcher("/logout"))
+                .permitAll()
+            )
+            .sessionManagement(sess -> sess
+                .sessionCreationPolicy(org.springframework.security.config.http.SessionCreationPolicy.ALWAYS)
+            );
+
+        return http.build();
     }
 ```
 
