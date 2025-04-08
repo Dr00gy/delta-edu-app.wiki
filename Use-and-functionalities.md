@@ -82,7 +82,7 @@ public interface SubmissionRepository extends JpaRepository<Submission, Long> {
     List<Submission> findTop3ByStudentIdOrderBySubmittedAtDesc(Long studentId);
 }
 ```
-Service
+Its service:
 ```
 package org.edu_app.service;
 
@@ -150,7 +150,7 @@ public class SubmissionService {
     }
 }
 ```
-And SubmissionController from Swagger
+And SubmissionController from Swagger:
 ```
 package org.edu_app.controller;
 
@@ -233,7 +233,7 @@ public class SubmissionController {
 
 }
 ```
-Dashboards html page
+Dashboards html page:
 ```
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
@@ -350,4 +350,4 @@ Dashboards html page
 </html>
 ```
 
-Also note the use of Autowired annotation in the DashboardController for injecting the service and other components. Make sure zour imports are also correct, i.e. Submission, Role, SubmissionService etc.
+Also note the use of Autowired annotation in the DashboardController for injecting the service and other components. Make sure your imports are also correct, i.e. Submission, Role, SubmissionService etc. JPA already figures out the SQL and table connections. Also note the thymeleaf paths in the "td" elements.
