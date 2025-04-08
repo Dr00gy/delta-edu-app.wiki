@@ -4,6 +4,7 @@ Controllers do the following:
 * Serve html views and their static files
 * Handle mapping along with GET and POST
 * Hold attributes
+* Maps to a model and interacts with DTOs
 
 Simple example from the codebase:
 ```
