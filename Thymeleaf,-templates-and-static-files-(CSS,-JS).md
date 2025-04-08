@@ -107,3 +107,91 @@ public class DashboardController {
     }
 }
 ```
+## Thymeleaf switch case based on auth user role:
+```
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta content="text/html; charset=UTF-8">
+    <link rel="stylesheet" type="text/css" th:href="@{/css/styles.css}">
+    <title>Edu Subjects</title>
+</head>
+<body>
+    <header class="header">
+      <div class="session-info">
+        <p class="bigger-p" th:text="|Hello, ${name}!|">Hello, user!</p>
+        <p class="lesser-p" th:text="|Today is ${date}|">Today is ...</p>
+        <p class="bigger-p" th:text="|You are logged in as ${role}.|">You are logged in as ...</p>
+      </div>
+
+      <div class="header-actions">
+        <button class="mode-toggle" onclick="toggleMode()">
+          <img class="mode-icon" th:src="@{/images/mode.svg}" alt="Dark / Light Mode" />
+        </button>
+        <button class="logout"><a href="login"><img class="logout-icon" th:src="@{/images/logout.svg}" alt="Logout"/></a></button>
+      </div>
+    </header>
+
+    <button class="burger" onclick="toggleMenu()">☰</button>
+
+    <div class="main-container">
+      <nav class="menu" id="menu">
+        <button class="close-btn" id="close-menu">←</button>
+        <!-- Some quick overview of stuff from the other pages with a link and who is logged in at what date. -->
+        <a href="/">Dashboard</a>
+        <!-- For students, a list of subjects they are signed into. For teachers, subjects that they manage and signed in students. -->
+        <a href="subjects">Subjects</a>
+        <!-- For students, a view of their homework and projects listed by course. For teachers, student works listed by course. -->
+        <a href="submissions">Submissions</a>
+        <!-- For students, grades listed by course. For teachers, grades they have given to each student listed by course. -->
+        <a href="grading">Grading</a>
+      </nav>
+
+      <div class="content">
+        <div id="db-div" class="container-sub">
+          <h2>Your courses:</h2>
+          <table class="custom-table">
+            <thead>
+                <tr class="table-headers">
+                    <th>Course:</th>
+                    <th>Teacher:</th>
+                    <th>Status:</th>
+                </tr>
+            </thead>
+            <tbody>
+              <tr th:each="subject : ${subjects}" th:if="${role} == 'STUDENT'">
+                <td>
+                  <a th:href="@{/subjects/{id}(id=${subject.id})}"
+                     th:text="${subject.name}" class="subject-link">Subject Name</a>
+                </td>
+                <td th:text="${subject.teacher.firstName + ' ' + subject.teacher.lastName}">Teacher Name</td>
+                <td>Enrolled</td> <!-- TODO: Change to missing or non missing deadlines like in Figma --> 
+              </tr>
+            
+              <tr th:each="subject : ${subjects}" th:if="${role} == 'TEACHER'">
+                <td>
+                  <a th:href="@{/subjects/{id}(id=${subject.id})}"
+                     th:text="${subject.name}" class="subject-link">Subject Name</a>
+                </td>
+                <td>You</td>
+                <td th:text="${subjectEnrollmentMap[subject.id]}">Enrollments</td> <!-- TODO: Link to and create student management page --> 
+              </tr>
+            
+              <tr th:each="subject : ${subjects}" th:if="${role} == 'ADMIN'">
+                <td>
+                  <a th:href="@{/subjects/{id}(id=${subject.id})}"
+                     th:text="${subject.name}" class="subject-link">Subject Name</a>
+                </td>
+                <td th:text="${subject.teacher.firstName + ' ' + subject.teacher.lastName}">Teacher Name</td>
+                <td th:text="${subjectEnrollmentMap[subject.id]}">Enrollments</td>
+              </tr>
+            </tbody>
+            
+        </table>
+        </div>
+
+    </div>
+    <script th:src="@{/js/script.js}"></script>
+  </body>
+</html>
+```
