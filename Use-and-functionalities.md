@@ -360,9 +360,10 @@ Queries:
         WHERE g.submission.student.id = :studentId
         ORDER BY g.id DESC
         """)    
-    List<Grade> findTop3ByStudentIdOrderByIdDesc(Long studentId);```
+    List<Grade> findTop3ByStudentIdOrderByIdDesc(Long studentId);
+```
 
-## Using X repo and X service to fetch data into GUI (2/3)
+## Using X repo and X service to fetch data into GUI (3/3)
 Advanced naming in Submission Repo:
 ```List<Submission> findTop3ByAssignment_Subject_TeacherIdOrderBySubmittedAtDesc(Long teacherId);```
 
