@@ -352,6 +352,20 @@ Dashboards html page:
 
 Also note the use of Autowired annotation in the DashboardController for injecting the service and other components. Make sure your imports are also correct, i.e. Submission, Role, SubmissionService etc. JPA already figures out the SQL and table connections. Also note the thymeleaf paths in the "td" elements.
 
+## Using X repo and X service to fetch data into GUI (2/3)
+Queries:
+```
+  @Query("""
+        SELECT g FROM Grade g
+        WHERE g.submission.student.id = :studentId
+        ORDER BY g.id DESC
+        """)    
+    List<Grade> findTop3ByStudentIdOrderByIdDesc(Long studentId);```
+
+## Using X repo and X service to fetch data into GUI (2/3)
+Advanced naming in Submission Repo:
+```List<Submission> findTop3ByAssignment_Subject_TeacherIdOrderBySubmittedAtDesc(Long teacherId);```
+
 ## Table row color change based on data status
 Thymeleaf can access the data via the "." conventions path like this:
 ```
